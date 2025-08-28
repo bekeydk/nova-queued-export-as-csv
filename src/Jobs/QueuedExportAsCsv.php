@@ -70,7 +70,7 @@ class QueuedExportAsCsv implements ShouldQueue
         $exportedFilename = (new FastExcel($eloquentGenerator()))->export("/tmp/{$filename}", $withFormatCallback);
 
         $storedFilename = Storage::disk($storageDisk)->putFileAs(
-            'nova-actions-export-as-csv', new File($exportedFilename), $filename, 'public'
+            'nova-actions-export-as-csv', new File($exportedFilename), $filename
         );
 
         (new Filesystem)->delete($exportedFilename);
